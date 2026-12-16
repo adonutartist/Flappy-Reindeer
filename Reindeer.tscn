@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bwe6iegxqkl0q"]
+
+[ext_resource type="Script" uid="uid://cj1haw7u12s72" path="res://reindeer.gd" id="1_tbhck"]
+[ext_resource type="Texture2D" uid="uid://qgjufvq2kxep" path="res://Reindeer.png" id="2_8grgt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txj4k"]
+atlas = ExtResource("2_8grgt")
+region = Rect2(80, 168, 40, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ffog"]
+atlas = ExtResource("2_8grgt")
+region = Rect2(72, 88, 56, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d22tc"]
+atlas = ExtResource("2_8grgt")
+region = Rect2(29, 224, 75, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7ikw"]
+atlas = ExtResource("2_8grgt")
+region = Rect2(72, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydv5c"]
+atlas = ExtResource("2_8grgt")
+region = Rect2(0, 0, 72, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdbp1"]
+atlas = ExtResource("2_8grgt")
+region = Rect2(0, 72, 72, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3o4x1"]
+atlas = ExtResource("2_8grgt")
+region = Rect2(0, 152, 72, 56)
+
+[node name="Reindeer" type="CharacterBody2D" unique_id=1624111299]
+position = Vector2(335, 264)
+scale = Vector2(2, 2)
+script = ExtResource("1_tbhck")
+head_bounce_height = 6.0
+leg_animation_fps = 11
+
+[node name="Legs" type="Node2D" parent="." unique_id=1050955263]
+z_index = -1
+
+[node name="FullJumpLegs" type="Sprite2D" parent="Legs" unique_id=1299279646]
+visible = false
+z_index = -1
+position = Vector2(-11, 29)
+texture = SubResource("AtlasTexture_txj4k")
+
+[node name="MidJumpLegs" type="Sprite2D" parent="Legs" unique_id=1203806658]
+visible = false
+z_index = -1
+position = Vector2(-11.5, 30)
+texture = SubResource("AtlasTexture_4ffog")
+
+[node name="IdleLegs" type="Sprite2D" parent="Legs" unique_id=792809968]
+z_index = -1
+position = Vector2(-1, 25)
+scale = Vector2(0.93333334, 1)
+texture = SubResource("AtlasTexture_d22tc")
+
+[node name="BodySprite" type="Sprite2D" parent="." unique_id=108798723]
+texture = SubResource("AtlasTexture_a7ikw")
+
+[node name="Head" type="Node2D" parent="." unique_id=1834259145]
+z_index = 1
+
+[node name="HeadSprite1" type="Sprite2D" parent="Head" unique_id=1929504496]
+z_index = 1
+position = Vector2(9.5, -18)
+texture = SubResource("AtlasTexture_ydv5c")
+
+[node name="HeadSprite2" type="Sprite2D" parent="Head" unique_id=2013739881]
+visible = false
+z_index = 1
+position = Vector2(8.5, -19.5)
+texture = SubResource("AtlasTexture_gdbp1")
+
+[node name="HeadSprite3" type="Sprite2D" parent="Head" unique_id=2090454810]
+visible = false
+z_index = 1
+position = Vector2(9.5, -20.5)
+texture = SubResource("AtlasTexture_3o4x1")
