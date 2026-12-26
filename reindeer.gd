@@ -189,3 +189,96 @@ func randomize_head() -> void:
 	if next_head >= current_head:
 		next_head += 1
 	set_head_variant(next_head)
+
+func play_game_over_explosion() -> Tween:
+	set_physics_process(false)
+	set_process_unhandled_input(false)
+	$CollisionShape2D.set_deferred("disabled", true)
+	var pieces: Array[Node2D] = [head, body, legs]
+	var explosion = create_tween()
+	explosion.set_parallel(true)
+	for piece in pieces:
+		var direction = Vector2(randf_range(-1.0, 1.0),randf_range(-1.4, -0.7)).normalized()
+		var distance = randf_range(100.0, 190.0)
+		var start_position = piece.position
+		var burst_position = start_position + direction * distance
+		var fall_position = burst_position + Vector2(randf_range(-35.0, 35.0),randf_range(150.0, 230.0))
+		var movement = create_tween()
+		movement.tween_property(piece, "position",burst_position,0.75).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		movement.tween_property(piece, "position",fall_position,1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		explosion.tween_property(piece, "rotation",randf_range(-5.0, 5.0),2.25)
+		explosion.tween_property(piece, "modulate:a",0.0,2.25)
+		explosion.tween_property(piece, "scale",piece.scale * 0.75,2.25)
+		explosion.tween_subtween(movement)
+	return explosion
+
+func play_game_over_shatter() -> Tween:
+	set_physics_process(false)
+	set_process_unhandled_input(false)
+	$CollisionShape2D.set_deferred("disabled", true)
+	var parent = get_parent()
+	var sprites: Array[Sprite2D] = []
+	for sprite in [head1, head2, head3, body, idle_legs, mid_jump_legs, full_jump_legs]:
+		if sprite.visible:
+			sprites.append(sprite)
+	var animation = create_tween()
+	animation.set_parallel(true)
+	var count = randi_range(4, 6)
+	for i in range(count):
+		var source = sprites[i % sprites.size()]
+		var rect = source.get_rect()
+		var center = Vector2(randf_range(rect.position.x, rect.end.x), randf_range(rect.position.y, rect.end.y))
+		var size = randf_range(20.0, 35.0)
+		var points = PackedVector2Array([center + Vector2(-size, -size * 0.6), center + Vector2(size, -size * 0.3), center + Vector2(randf_range(-size, size), size)])
+		var uvs = PackedVector2Array()
+		for point in points:
+			uvs.append(point - rect.position)
+		var shard = Polygon2D.new()
+		shard.polygon = PackedVector2Array([parent.to_local(source.to_global(points[0])), parent.to_local(source.to_global(points[1])), parent.to_local(source.to_global(points[2]))])
+		shard.uv = uvs
+		shard.texture = source.texture
+		shard.color = source.modulate
+		shard.z_index = 2
+		parent.add_child(shard)
+		var fall = shard.position + Vector2(0, randf_range(180.0, 280.0))
+		var movement = shard.create_tween()
+		movement.tween_property(shard, "position", fall, 0.8).set_trans(Tween.TRANS_LINEAR)
+		animation.tween_subtween(movement)
+	for sprite in sprites:
+		sprite.visible = false
+	return animation
+
+func play_game_over_dissolve() -> Tween:
+	set_physics_process(false)
+	set_process_unhandled_input(false)
+	$CollisionShape2D.set_deferred("disabled", true)
+	var particles = CPUParticles2D.new()
+	particles.position = position
+	particles.amount = 220
+	particles.lifetime = 1.8
+	particles.one_shot = true
+	particles.explosiveness = 0.85
+	particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	particles.emission_rect_extents = Vector2(55, 65)
+	particles.direction = Vector2(0, -1)
+	particles.spread = 180.0
+	particles.initial_velocity_min = 35.0
+	particles.initial_velocity_max = 130.0
+	particles.gravity = Vector2(0, -20)
+	particles.scale_amount_min = 1.0
+	particles.scale_amount_max = 3.0
+	particles.color = Color(0.8, 0.9, 1.0, 0.8)
+	var particle_image = Image.create(8, 8, false, Image.FORMAT_RGBA8)
+	for x in range(8):
+		for y in range(8):
+			var distance = Vector2(x, y).distance_to(Vector2(3.5, 3.5))
+			var alpha = clampf(1.0 - distance / 4.0, 0.0, 1.0)
+			particle_image.set_pixel(x, y, Color(1, 1, 1, alpha))
+	particles.texture = ImageTexture.create_from_image(particle_image)
+	get_parent().add_child(particles)
+	particles.emitting = true
+	var animation = create_tween()
+	animation.tween_property(self, "modulate:a", 0.0, 0.8)
+	animation.tween_callback(func(): visible = false)
+	animation.tween_interval(1.0)
+	return animation

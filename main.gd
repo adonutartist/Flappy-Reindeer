@@ -100,15 +100,27 @@ func spawn_building() -> void:
 	building.position = Vector2(get_viewport_rect().size.x + 100, ground_y - height / 2.0)
 	building.connect("hit", Callable(self, "_on_player_hit"))
 
+
 func _on_player_hit() -> void:
 	if game_over:
 		return
 	game_over = true
+	for child in get_children():
+		if child is Area2D:
+			child.set_process(false)
+			child.set_physics_process(false)
 	if score > high_score:
 		high_score = score
 		save_high_score()
 		update_score_ui()
+	var effect: Tween
+	match randi_range(0, 2):
+		0:effect = reindeer.play_game_over_explosion()
+		1:effect = reindeer.play_game_over_shatter()
+		2:effect = reindeer.play_game_over_dissolve()
+	await effect.finished
 	get_tree().paused = true
+
 
 func check_viewport_bounds() -> void:
 	var screen_height = get_viewport_rect().size.y
