@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Flappy Reindeer"
-run/main_scene="uid://bwe6iegxqkl0q"
+run/main_scene="uid://dhmx3o4fuanot"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

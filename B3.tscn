@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3gud2dypvn6i"]
+
+[ext_resource type="Script" uid="uid://bjn7etiv6f415" path="res://building_obstacle.gd" id="1_bu3fv"]
+[ext_resource type="Texture2D" uid="uid://dn88spr8l81g7" path="res://B3.png" id="1_smi7t"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d22tc"]
+radius = 18.0
+height = 116.0
+
+[node name="B3" type="Area2D" unique_id=83570607]
+scale = Vector2(4, 4)
+script = ExtResource("1_bu3fv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=523610708]
+position = Vector2(0, -8.25)
+texture = ExtResource("1_smi7t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=528017607]
+position = Vector2(0, -4.25)
+shape = SubResource("CapsuleShape2D_d22tc")

@@ -31,9 +31,13 @@ region = Rect2(0, 72, 72, 64)
 atlas = ExtResource("2_8grgt")
 region = Rect2(0, 152, 72, 56)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_txj4k"]
+radius = 25.5
+height = 54.0
+
 [node name="Reindeer" type="CharacterBody2D" unique_id=1624111299]
 position = Vector2(335, 264)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_tbhck")
 head_bounce_height = 6.0
 leg_animation_fps = 11
@@ -81,3 +85,6 @@ visible = false
 z_index = 1
 position = Vector2(9.5, -20.5)
 texture = SubResource("AtlasTexture_3o4x1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1268863980]
+shape = SubResource("CapsuleShape2D_txj4k")
