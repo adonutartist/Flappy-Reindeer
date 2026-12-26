@@ -34,6 +34,9 @@ var legs_tween: Tween
 var leg_drop_tween: Tween
 var was_falling: bool = false
 var head_animation_tween: Tween
+var glass_sfx: AudioStreamPlayer
+var dust_sfx: AudioStreamPlayer
+var metalpipe_sfx: AudioStreamPlayer
 
 func _ready() -> void:
 	legs.z_index = -1
@@ -47,6 +50,15 @@ func _ready() -> void:
 	body_rest_scale = body.scale
 	legs_rest_scale = legs.scale
 	head.rotation = 0.0
+	glass_sfx = AudioStreamPlayer.new()
+	glass_sfx.stream = preload("res://glass.mp3")
+	add_child(glass_sfx)
+	dust_sfx = AudioStreamPlayer.new()
+	dust_sfx.stream = preload("res://dust.mp3")
+	add_child(dust_sfx)
+	metalpipe_sfx = AudioStreamPlayer.new()
+	metalpipe_sfx.stream = preload("res://metalpipe.mp3")
+	add_child(metalpipe_sfx)
 
 func set_head_variant(index: int) -> void:
 	head1.visible = index == 0
@@ -194,6 +206,7 @@ func play_game_over_explosion() -> Tween:
 	set_physics_process(false)
 	set_process_unhandled_input(false)
 	$CollisionShape2D.set_deferred("disabled", true)
+	metalpipe_sfx.play()
 	var pieces: Array[Node2D] = [head, body, legs]
 	var explosion = create_tween()
 	explosion.set_parallel(true)
@@ -216,6 +229,7 @@ func play_game_over_shatter() -> Tween:
 	set_physics_process(false)
 	set_process_unhandled_input(false)
 	$CollisionShape2D.set_deferred("disabled", true)
+	glass_sfx.play()
 	var parent = get_parent()
 	var sprites: Array[Sprite2D] = []
 	for sprite in [head1, head2, head3, body, idle_legs, mid_jump_legs, full_jump_legs]:
@@ -252,6 +266,7 @@ func play_game_over_dissolve() -> Tween:
 	set_physics_process(false)
 	set_process_unhandled_input(false)
 	$CollisionShape2D.set_deferred("disabled", true)
+	dust_sfx.play()
 	var particles = CPUParticles2D.new()
 	particles.position = position
 	particles.amount = 220
