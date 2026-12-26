@@ -69,6 +69,7 @@ func _ready() -> void:
 	background_music.volume_db = -18.0
 	add_child(background_music)
 	background_music.play()
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _process(delta: float) -> void:
 	if game_over:
@@ -233,3 +234,10 @@ func create_score_ui() -> void:
 func update_score_ui() -> void:
 	score_label.text = "Score: " + str(score)
 	high_score_label.text = "High Score: " + str(high_score)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not game_over:
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE or event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		get_tree().paused = false
+		get_tree().reload_current_scene()
