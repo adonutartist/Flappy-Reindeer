@@ -44,6 +44,7 @@ var score_timer: float = 0.0
 var score_label: Label
 var high_score_label: Label
 var current_milestone: int = 0
+var background_music: AudioStreamPlayer
 
 func _ready() -> void:
 	reindeer.position = Vector2(180, get_viewport_rect().size.y / 2.0)
@@ -62,6 +63,12 @@ func _ready() -> void:
 	create_snowfall()
 	load_high_score()
 	create_score_ui()
+	background_music = AudioStreamPlayer.new()
+	background_music.stream = preload("res://Calming Music.mp3")
+	background_music.stream.loop = true
+	background_music.volume_db = -18.0
+	add_child(background_music)
+	background_music.play()
 
 func _process(delta: float) -> void:
 	if game_over:
